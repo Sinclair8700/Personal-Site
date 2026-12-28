@@ -1,5 +1,8 @@
-@section('project-figure')
-<figure id="rig-demo">
+@section('project-image-1-alt', 'Fusion 360 model of the dashboard enclosure with the gear display recess on the left, shift light strip in the centre and LCD and button cutouts on the right.')
+@section('project-image-2-alt', 'Exploded view showing how the two side panels slide onto the centre section, with the lid raised and the shift light cover removed.')
+
+@section('shift-light-demo')
+<figure id="rig-demo" class="max-w-sm mt-4">
     {!! file_get_contents(resource_path('views/projects/projects/sim-rig-dashboard/main.svg')) !!}
     <figcaption class="mt-2 text-sm text-white/70">
         <div hidden>
@@ -41,6 +44,17 @@
 
 @section('project-intro')
 <article class="text-white max-w-3xl mt-6 flex flex-col gap-4 leading-7">
+    <h2>Fitting it round the wheel</h2>
+    <p>
+        I designed the enclosure in Fusion 360. The gear display sits on the left and the LCD fits
+        above the buttons on the right. That leaves the space just above the wheel for the shift
+        lights, where I can see them out of the corner of my eye.
+    </p>
+    <p>
+        The renders show the enclosure together and in pieces. The two sides slide onto the centre
+        section and the lid fits over the joints.
+    </p>
+
     <h2>When to change gear</h2>
     <p>
         I can put an exact rev count on the LCD, but I don't want to be reading a number halfway round
@@ -49,9 +63,13 @@
     </p>
     <p>
         The PC sends the Arduino two rev limits along with the current readings. The sketch uses the
-        gap between those limits to work out how many lights to switch on. In the example they start
-        filling above 3,000 rpm and all 13 are on at 7,000 rpm.
+        gap between those limits to work out how many lights to switch on. In the demo the lower
+        limit is 3,000 rpm and all 13 lights are on at 7,000 rpm.
     </p>
+    <details>
+        <summary class="cursor-pointer font-semibold">Try the shift lights</summary>
+        @yield('shift-light-demo')
+    </details>
 
     <h2>Getting the readings onto the dash</h2>
     <p>
