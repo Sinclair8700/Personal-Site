@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" class="w-full h-auto rounded-lg" role="img" aria-labelledby="rig-title" font-family="Segoe UI, Arial, sans-serif">
+  <title id="rig-title">Illustration of fourth gear at 6,400 rpm and 80 mph with 11 of 13 shift lights on</title>
+  <defs>
+    <linearGradient id="plate" x2=".35" y2="1">
+      <stop stop-color="#414956"/><stop offset=".38" stop-color="#252b35"/><stop offset="1" stop-color="#161b24"/>
+    </linearGradient>
+    <linearGradient id="lcd" x2="0" y2="1">
+      <stop stop-color="#78cfb6"/><stop offset=".5" stop-color="#a8ebc6"/><stop offset="1" stop-color="#83ceae"/>
+    </linearGradient>
+    <radialGradient id="shine">
+      <stop stop-color="white" stop-opacity=".6"/><stop offset=".7" stop-color="white" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".2"/>
+    </radialGradient>
+    <pattern id="weave" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <rect width="36" height="36" fill="#090b11"/>
+      <path d="M0 8h18M18 26h18" stroke="#141923" stroke-width="15"/>
+    </pattern>
+    <pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0H8" stroke="#14342d" stroke-opacity=".15" stroke-width="2"/>
+    </pattern>
+    <g id="bolt">
+      <circle r="20" fill="#11151b" stroke="#596270" stroke-width="3"/>
+      <circle r="14" fill="#434a54"/><path d="M-9 5L9-5" stroke="#10141c" stroke-width="6"/>
+    </g>
+    <g id="lamp">
+      <circle r="30" fill="currentColor" opacity=".27"/>
+      <circle r="24" fill="currentColor"/>
+      <circle r="21" fill="url(#shine)"/>
+    </g>
+    <pattern id="lamps" width="66" height="76" x="71" y="228" patternUnits="userSpaceOnUse">
+      <circle cx="33" cy="38" r="25" stroke="#383d48" stroke-width="3" fill="#191e28"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#weave)"/>
+  <rect x="26" y="79" width="948" height="865" rx="70" fill="#05070c"/>
+  <rect x="26" y="56" width="948" height="865" rx="70" fill="url(#plate)" stroke="#606a78" stroke-width="5"/>
+  <use href="#bolt" x="91" y="119"/><use href="#bolt" x="909" y="119"/>
+  <use href="#bolt" x="91" y="857"/><use href="#bolt" x="909" y="857"/>
+  <g fill="#e2e8ed" font-weight="700" text-anchor="middle" letter-spacing="6">
+    <text x="500" y="156" font-size="45">SHIFT LIGHTS</text>
+    <text x="198" y="428" font-size="39">GEAR</text>
+    <text x="631" y="428" font-size="39">TELEMETRY</text>
+  </g>
+  <rect x="58" y="205" width="884" height="122" rx="61" fill="#080b10" stroke="#515862" stroke-width="4"/>
+  <rect x="71" y="228" width="858" height="76" fill="url(#lamps)"/>
+  <g id="shift-lights" transform="translate(0 266)">
+      <use href="#lamp" x="104" color="#49f893"/>
+      <use href="#lamp" x="170" color="#49f893"/>
+      <use href="#lamp" x="236" color="#49f893"/>
+      <use href="#lamp" x="302" color="#49f893"/>
+      <use href="#lamp" x="368" color="#49f893"/>
+      <use href="#lamp" x="434" color="#ff454a"/>
+      <use href="#lamp" x="500" color="#ff454a"/>
+      <use href="#lamp" x="566" color="#ff454a"/>
+      <use href="#lamp" x="632" color="#ff454a"/>
+      <use href="#lamp" x="698" color="#c57bff"/>
+      <use href="#lamp" x="764" color="#c57bff"/>
+      <use href="#lamp" x="830" color="#c57bff" opacity="0"/>
+      <use href="#lamp" x="896" color="#c57bff" opacity="0"/>
+  </g>
+  <rect x="81" y="467" width="236" height="315" rx="26" fill="#090a0d" stroke="#454e5c" stroke-width="5"/>
+  <g stroke-width="30" stroke-linecap="square" fill="none">
+    <path d="M159 510h80M159 738h80M131 653v58" stroke="#2e181d"/>
+    <path d="M131 539v56M267 539v56M159 624h80M267 653v58" stroke="#ff5256"/>
+  </g>
+  <rect x="351" y="467" width="568" height="315" rx="26" fill="#0b0f14" stroke="#454e5c" stroke-width="5"/>
+  <rect x="371" y="489" width="528" height="271" rx="12" fill="url(#lcd)"/>
+  <g font-family="Consolas, monospace" font-weight="700" font-size="66" fill="#102c27">
+    <text x="392" y="599" id="rig-revs">Revs: 6400</text>
+    <text x="392" y="699" id="rig-speed">Speed: 80mph</text>
+  </g>
+  <rect x="371" y="489" width="528" height="271" fill="url(#scan)"/>
+  <path d="M340 858h320" stroke="#0d1017" stroke-width="15" stroke-dasharray="16 14"/>
+</svg>

@@ -53,7 +53,11 @@
             }
         @endphp
         <div class="text-white">
-            @if($project->hasImages())
+            @hasSection('project-figure')
+                <div class="w-full md:w-1/2 lg:w-1/3 float-left mr-6 mb-4">
+                    @yield('project-figure')
+                </div>
+            @elseif($project->hasImages())
                 <div class="w-full md:w-1/2 lg:w-1/3 float-left mr-6 mb-4 space-y-4">
                     @foreach($project->images as $image)
                         @php
