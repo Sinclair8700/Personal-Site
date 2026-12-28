@@ -41,6 +41,17 @@
                 <p class="text-amber-200">{{ session('warning') }}</p>
             </x-bubble>
         @endif
+        @php
+            // A write-up can supply an intro alongside the image and its own image descriptions.
+            $article = '';
+            try {
+                $article = view('projects.projects.' . $project->slug . '.index')->render();
+            } catch (\Exception $e) {
+                if (auth()->check() && auth()->user()->hasRole('admin')) {
+                    $article = '<h2>Project does not have a view in the projects/projects folder with the slug: '.e($project->slug).'</h2>';
+                }
+            }
+        @endphp
         <div class="text-white">
             @if($project->hasImages())
                 <div class="w-full md:w-1/2 lg:w-1/3 float-left mr-6 mb-4 space-y-4">
@@ -50,7 +61,7 @@
                         @endphp
                         <img src="{{ $img['src'] }}"
                             @if($img['srcset']) srcset="{{ $img['srcset'] }}" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" @endif
-                            alt="{{ $project->name }} screenshot {{ $loop->iteration }}"
+                            alt="@yield('project-image-'.$loop->iteration.'-alt', $projectName.' screenshot '.$loop->iteration)"
                             {{-- The first screenshot is above the fold: load it straight away. --}}
                             loading="{{ $loop->first ? 'eager' : 'lazy' }}"
                             @if($loop->first) fetchpriority="high" @endif
@@ -60,6 +71,7 @@
                 </div>
             @endif
             <p class="text-justify">{{ $project->description }}</p>
+            @yield('project-intro')
             @if($projectLink)
                 <x-button type="a" href="{{ $projectLink }}" target="_blank" rel="noopener" class="inline-block mt-4">
                     {{ $isRepo ? 'View the source code' : 'Try it live' }}
@@ -68,14 +80,6 @@
             <div class="clear-both"></div>
         </div>
 
-        @php
-            try {
-                echo view('projects.projects.' . $project->slug . '.index');
-            } catch (\Exception $e) {
-                if(auth()->check() && auth()->user()->hasRole('admin')){
-                    echo "<h2>Project does not have a view in the projects/projects folder with the slug: " . $project->slug . "</h2>";
-                }
-            }
-        @endphp
+        {!! $article !!}
     </x-content>
 </x-page>
